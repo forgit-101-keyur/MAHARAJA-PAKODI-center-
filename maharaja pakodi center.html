@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharaja Pakodi Center | Best Pani Puri in Ahmedabad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-orange': '#FF6B35',
+                        'brand-gold': '#FFB800',
+                        'brand-dark': '#1A1A2E',
+                        'brand-green': '#2D6A4F',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #0f0f1a;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(26,26,46,0.95) 0%, rgba(45,106,79,0.85) 100%),
+                        url('https://images.unsplash.com/photo-1601050690597-df0568f02e4e?w=1920&h=1080&fit=crop') center/cover;
+            position: relative;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FFB800;
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .rating-star {
+            color: #FFB800;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .review-card {
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateX(10px);
+            border-left-color: #FF6B35;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF6B35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-glow:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .map-container {
+            filter: grayscale(100%) invert(92%) contrast(83%);
+            transition: filter 0.3s ease;
+        }
+
+        .map-container:hover {
+            filter: grayscale(0%) invert(0%) contrast(100%);
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #FF6B35 0%, #FFB800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FF6B35, transparent);
+        }
+
+        .food-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #FF6B35, #FFB800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline-dot {
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.3);
+        }
+
+        .gallery-img {
+            transition: all 0.5s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(15, 15, 26, 0.9);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #FFB800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0f0f1a;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255, 107, 53, 0.3);
+            border-top-color: #FF6B35;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 120%;
+            background: url('https://images.unsplash.com/photo-1601050690597-df0568f02e4e?w=1920') center/cover;
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-orange to-brand-gold rounded-full flex items-center justify-center">
+                        <i class="fas fa-crown text-white text-lg"></i>
+                    </div>
+                    <span class="font-playfair text-xl font-bold text-white">Maharaja Pakodi</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">About</a>
+                    <a href="#menu" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Menu</a>
+                    <a href="#reviews" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Reviews</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Contact</a>
+                    <a href="tel:09106131729" class="btn-glow bg-gradient-to-r from-brand-orange to-brand-gold px-6 py-2 rounded-full text-sm font-semibold text-white shadow-lg hover:shadow-orange-500/50 transition">
+                        <i class="fas fa-phone mr-2"></i>Call Now
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-lg border-t border-gray-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block text-gray-300 hover:text-brand-orange transition">Home</a>
+                <a href="#about" class="block text-gray-300 hover:text-brand-orange transition">About</a>
+                <a href="#menu" class="block text-gray-300 hover:text-brand-orange transition">Menu</a>
+                <a href="#reviews" class="block text-gray-300 hover:text-brand-orange transition">Reviews</a>
+                <a href="#contact" class="block text-gray-300 hover:text-brand-orange transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute top-20 left-10 sparkle" style="animation-delay: 0s;"></div>
+        <div class="absolute top-40 right-20 sparkle" style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-1/4 sparkle" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/3 right-1/3 sparkle" style="animation-delay: 1.5s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="mb-6 inline-block">
+                <span class="bg-brand-orange/20 text-brand-orange px-4 py-1 rounded-full text-sm font-semibold tracking-wider uppercase border border-brand-orange/30">
+                    <i class="fas fa-star mr-1"></i> 4.9 Rating • 28 Reviews
+                </span>
+            </div>
+            
+            <h1 class="font-playfair text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                <span class="block text-white reveal-text">MAHARAJA</span>
+                <span class="block text-gradient glow-text reveal-text">PAKODI CENTER</span>
+                <span class="block text-2xl md:text-3xl font-poppins font-light text-gray-400 mt-2 reveal-text">Special Nayalon</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed reveal-text">
+                Experience the most authentic and delicious <span class="text-brand-orange font-semibold">Pani Puri</span> in Ahmedabad. 
+                Where taste meets hygiene and every bite is a celebration of flavor.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal-text">
+                <a href="#menu" class="btn-glow bg-gradient-to-r from-brand-orange to-brand-gold px-8 py-4 rounded-full text-lg font-bold text-white shadow-2xl hover:shadow-orange-500/50 transition transform hover:scale-105">
+                    <i class="fas fa-utensils mr-2"></i>View Menu
+                </a>
+                <a href="https://maps.google.com/?q=2M86+RP+Ahmedabad,+Gujarat" target="_blank" class="glass-card px-8 py-4 rounded-full text-lg font-semibold text-white hover:bg-white/10 transition flex items-center">
+                    <i class="fas fa-map-marker-alt mr-2 text-brand-orange"></i>Get Directions
+                </a>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="glass-card rounded-2xl p-6 text-center floating" style="animation-delay: 0s;">
+                    <i class="fas fa-award text-4xl text-brand-gold mb-3"></i>
+                    <h3 class="font-bold text-lg">4.9 Rating</h3>
+                    <p class="text-gray-400 text-sm">28 Happy Customers</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center floating" style="animation-delay: 0.2s;">
+                    <i class="fas fa-rupee-sign text-4xl text-brand-green mb-3"></i>
+                    <h3 class="font-bold text-lg">₹1 - ₹200</h3>
+                    <p class="text-gray-400 text-sm">Affordable Pricing</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center floating" style="animation-delay: 0.4s;">
+                    <i class="fas fa-clock text-4xl text-brand-orange mb-3"></i>
+                    <h3 class="font-bold text-lg">Opens 2 PM</h3>
+                    <p class="text-gray-400 text-sm">Daily Service</p>
+                </div>
+            </div>
+
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator">
+                <a href="#about" class="text-white/50 hover:text-white transition">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-brand-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="inline-block bg-brand-orange/10 text-brand-orange px-4 py-1 rounded-full text-sm font-semibold mb-4 border border-brand-orange/20">
+                        About Us
+                    </div>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-6">
+                        The Royal Taste of <span class="text-gradient">Ahmedabad</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        Located in the heart of <strong class="text-white">Arihant Bag, Adinath Nagar, Odhav</strong>, Maharaja Pakodi Center has been serving the most authentic street food experience. We specialize in Nayalon-style Pani Puri that brings the true flavors of Gujarat to your plate.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Our commitment to <span class="text-brand-orange">hygiene</span>, <span class="text-brand-orange">quality</span>, and <span class="text-brand-orange">customer satisfaction</span> has earned us a 4.9-star rating from our beloved patrons. Every plate is prepared with love and the finest ingredients.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-brand-green/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-leaf text-brand-green text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Fresh Ingredients</h4>
+                                <p class="text-sm text-gray-400">Daily sourced</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-brand-orange/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-hand-sparkles text-brand-orange text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Hygienic Prep</h4>
+                                <p class="text-sm text-gray-400">Clean kitchen</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative reveal">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-brand-orange to-brand-gold rounded-3xl opacity-20 blur-xl"></div>
+                    <div class="relative grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-8">
+                            <div class="glass-card rounded-2xl overflow-hidden h-48">
+                                <img src="https://images.unsplash.com/photo-1601050690597-df0568f02e4e?w=400&h=400&fit=crop" alt="Pani Puri" class="w-full h-full object-cover gallery-img">
+                            </div>
+                            <div class="glass-card rounded-2xl overflow-hidden h-64">
+                                <img src="https://images.unsplash.com/photo-1565557623262-b51c1853a461?w=400&h=500&fit=crop" alt="Indian Street Food" class="w-full h-full object-cover gallery-img">
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="glass-card rounded-2xl overflow-hidden h-64">
+                                <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=500&fit=crop" alt="Chaat" class="w-full h-full object-cover gallery-img">
+                            </div>
+                            <div class="glass-card rounded-2xl overflow-hidden h-48">
+                                <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&h=400&fit=crop" alt="Pakodi" class="w-full h-full object-cover gallery-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-[#0f0f1a] relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/food.png')] opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block bg-brand-orange/10 text-brand-orange px-4 py-1 rounded-full text-sm font-semibold mb-4 border border-brand-orange/20">
+                    Our Menu
+                </div>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4">
+                    Royal <span class="text-gradient">Delicacies</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">From classic Pani Puri to cheesy innovations, explore our range of mouth-watering street food</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="menu-card glass-card rounded-3xl p-6 relative overflow-hidden group reveal">
+                    <div class="absolute top-0 right-0 bg-brand-orange text-white px-4 py-1 rounded-bl-2xl text-sm font-bold">Bestseller</div>
+                    <div class="food-icon mb-4"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="font-playfair text-2xl font-bold mb-2">Classic Pani Puri</h3>
+                    <p class="text-gray-400 text-sm mb-4">Crispy puris filled with spiced potatoes, chickpeas, and tangy tamarind water</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag text-2xl font-bold">₹20-50</span>
+                        <div class="flex text-brand-gold text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-brand-orange to-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="menu-card glass-card rounded-3xl p-6 relative overflow-hidden group reveal">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-dark px-4 py-1 rounded-bl-2xl text-sm font-bold">Popular</div>
+                    <div class="food-icon mb-4"><i class="fas fa-cheese"></i></div>
+                    <h3 class="font-playfair text-2xl font-bold mb-2">Cheese Pani Puri</h3>
+                    <p class="text-gray-400 text-sm mb-4">Our signature twist with melted cheese, special chutney, and extra spice</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag text-2xl font-bold">₹60-80</span>
+                        <div class="flex text-brand-gold text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-brand-orange to-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="menu-card glass-card rounded-3xl p-6 relative overflow-hidden group reveal">
+                    <div class="food-icon mb-4"><i class="fas fa-pepper-hot"></i></div>
+                    <h3 class="font-playfair text-2xl font-bold mb-2">Spicy Pakodi</h3>
+                    <p class="text-gray-400 text-sm mb-4">Crispy fried fritters with authentic Gujarati spices and green chutney</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag text-2xl font-bold">₹30-50</span>
+                        <div class="flex text-brand-gold text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-brand-orange to-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="menu-card glass-card rounded-3xl p-6 relative overflow-hidden group reveal">
+                    <div class="food-icon mb-4"><i class="fas fa-bowl-food"></i></div>
+                    <h3 class="font-playfair text-2xl font-bold mb-2">Dahi Puri</h3>
+                    <p class="text-gray-400 text-sm mb-4">Sweet yogurt topped with crispy puris, sev, and pomegranate pearls</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag text-2xl font-bold">₹50-70</span>
+                        <div class="flex text-brand-gold text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-brand-orange to-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                </div>
+
+                <!-- Menu Item 5 -->
+                <div class="menu-card glass-card rounded-3xl p-6 relative overflow-hidden group reveal">
+                    <div class="food-icon mb-4"><i class="fas fa-drumstick-bite"></i></div>
+                    <h3 class="font-playfair text-2xl font-bold mb-2">Samosa Chaat</h3>
+                    <p class="text-gray-400 text-sm mb-4">Crushed samosas with chole, yogurt, tamarind, and mint chutney</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag text-2xl font-bold">₹40-60</span>
+                        <div class="flex text-brand-gold text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-brand-orange to-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                </div>
+
+                <!-- Menu Item 6 -->
+                <div class="menu-card glass-card rounded-3xl p-6 relative overflow-hidden group reveal">
+                    <div class="absolute top-0 right-0 bg-brand-green text-white px-4 py-1 rounded-bl-2xl text-sm font-bold">New</div>
+                    <div class="food-icon mb-4"><i class="fas fa-glass-water"></i></div>
+                    <h3 class="font-playfair text-2xl font-bold mb-2">Special Nayalon</h3>
+                    <p class="text-gray-400 text-sm mb-4">Our house special with unique Nayalon-style preparation and secret spices</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag text-2xl font-bold">₹80-120</span>
+                        <div class="flex text-brand-gold text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-brand-orange to-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block bg-brand-orange/10 text-brand-orange px-4 py-1 rounded-full text-sm font-semibold mb-4 border border-brand-orange/20">
+                    Testimonials
+                </div>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4">
+                    What Our <span class="text-gradient">Customers Say</span>
+                </h2>
+                <div class="flex justify-center items-center space-x-2 mb-4">
+                    <span class="text-5xl font-bold text-brand-gold">4.9</span>
+                    <div class="flex flex-col items-start">
+                        <div class="flex text-brand-gold text-xl">
+                            <i class="fas fa-star rating-star"></i>
+                            <i class="fas fa-star rating-star" style="animation-delay: 0.1s"></i>
+                            <i class="fas fa-star rating-star" style="animation-delay: 0.2s"></i>
+                            <i class="fas fa-star rating-star" style="animation-delay: 0.3s"></i>
+                            <i class="fas fa-star rating-star" style="animation-delay: 0.4s"></i>
+                        </div>
+                        <span class="text-gray-400 text-sm">28 Reviews</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="review-card glass-card rounded-2xl p-6 border-l-4 border-brand-orange reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand-orange to-brand-gold rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            N
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-bold">Nirav Rathod</h4>
+                            <div class="flex text-brand-gold text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="ml-auto text-gray-500 text-xs">3 months ago</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        "Very authentic & delicious pakodi I haven't ever eaten any where like this pakodi. Very superb test as well as quality. A must visit place in Odhav!"
+                    </p>
+                    <div class="mt-4 flex space-x-2">
+                        <span class="bg-brand-orange/10 text-brand-orange px-2 py-1 rounded text-xs">Pakodi</span>
+                        <span class="bg-brand-green/10 text-brand-green px-2 py-1 rounded text-xs">Quality</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card glass-card rounded-2xl p-6 border-l-4 border-brand-orange reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand-green to-brand-gold rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            M
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-bold">Mayank Kumhar</h4>
+                            <div class="flex text-brand-gold text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="ml-auto text-gray-500 text-xs">10 months ago</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        "Best panipuri taste with multiple option good hygiene one must try 😋👌. The cheese pani puri is absolutely amazing and the service is quick!"
+                    </p>
+                    <div class="mt-4 flex space-x-2">
+                        <span class="bg-brand-orange/10 text-brand-orange px-2 py-1 rounded text-xs">Pani Puri</span>
+                        <span class="bg-brand-green/10 text-brand-green px-2 py-1 rounded text-xs">Hygiene</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card glass-card rounded-2xl p-6 border-l-4 border-brand-orange reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand-gold to-brand-orange rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            H
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="font-bold">Hitesh Suthar</h4>
+                            <p class="text-xs text-gray-500">Local Guide • 36 reviews</p>
+                            <div class="flex text-brand-gold text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="ml-auto text-gray-500 text-xs">10 months ago</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        "Amazing Place for Variety of Pani Puri Lover.. Such a nice Place for Taste, Hygiene and Behaviour with Customer. Highly recommended!"
+                    </p>
+                    <div class="mt-4 flex space-x-2">
+                        <span class="bg-brand-orange/10 text-brand-orange px-2 py-1 rounded text-xs">Variety</span>
+                        <span class="bg-brand-green/10 text-brand-green px-2 py-1 rounded text-xs">Service</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center reveal">
+                <div class="glass-card inline-block rounded-full px-6 py-3">
+                    <div class="flex items-center space-x-4 text-sm">
+                        <span class="text-gray-400">Review summary:</span>
+                        <span class="flex items-center text-brand-orange"><i class="fas fa-tag mr-1"></i> Pani Puri (4)</span>
+                        <span class="flex items-center text-brand-green"><i class="fas fa-tag mr-1"></i> Hygiene (2)</span>
+                        <span class="flex items-center text-brand-gold"><i class="fas fa-tag mr-1"></i> Chat (2)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-[#0f0f1a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 bg-brand-orange/10 rounded-2xl flex items-center justify-center mx-auto mb-4 transform rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-utensils text-2xl text-brand-orange"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Takeaway</h3>
+                    <p class="text-gray-400 text-sm">Quick service for your busy schedule</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 bg-brand-green/10 rounded-2xl flex items-center justify-center mx-auto mb-4 transform -rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-hand-sparkles text-2xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Hygienic</h3>
+                    <p class="text-gray-400 text-sm">Clean preparation & fresh ingredients</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 bg-brand-gold/10 rounded-2xl flex items-center justify-center mx-auto mb-4 transform rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-wallet text-2xl text-brand-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Affordable</h3>
+                    <p class="text-gray-400 text-sm">₹1-200 per person budget friendly</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 transform -rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-heart text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Loved by All</h3>
+                    <p class="text-gray-400 text-sm">4.9 rating from 28+ happy customers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-brand-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="reveal">
+                    <div class="inline-block bg-brand-orange/10 text-brand-orange px-4 py-1 rounded-full text-sm font-semibold mb-4 border border-brand-orange/20">
+                        Visit Us
+                    </div>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-6">
+                        Come Taste the <span class="text-gradient">Royal Flavor</span>
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-brand-orange text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Address</h4>
+                                <p class="text-gray-400">Arihant Bag, 196, Adinath Nagar, Odhav, Ahmedabad, Gujarat 382415</p>
+                                <p class="text-gray-500 text-sm mt-1">Plus Code: 2M86+RP Ahmedabad, Gujarat</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-brand-green text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Phone</h4>
+                                <a href="tel:09106131729" class="text-gray-400 hover:text-brand-orange transition">091061 31729</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-brand-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-brand-gold text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Hours</h4>
+                                <p class="text-gray-400">Opens daily at 2:00 PM</p>
+                                <p class="text-gray-500 text-sm">Closed until 2 PM • Check before visiting</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-rupee-sign text-purple-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Price Range</h4>
+                                <p class="text-gray-400">₹1 – ₹200 per person</p>
+                                <p class="text-gray-500 text-sm">Reported by 8 people</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="tel:09106131729" class="btn-glow bg-gradient-to-r from-brand-orange to-brand-gold px-6 py-3 rounded-full font-semibold text-white shadow-lg hover:shadow-orange-500/50 transition flex items-center">
+                            <i class="fas fa-phone mr-2"></i>Call Now
+                        </a>
+                        <a href="https://maps.google.com/?q=2M86+RP+Ahmedabad,+Gujarat" target="_blank" class="glass-card px-6 py-3 rounded-full font-semibold text-white hover:bg-white/10 transition flex items-center">
+                            <i class="fas fa-directions mr-2 text-brand-orange"></i>Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <div class="glass-card rounded-3xl overflow-hidden h-96 relative group">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.6!2d72.68!3d23.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDAzJzAwLjAiTiA3MsKwNDAnNDguMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: invert(90%) hue-rotate(180deg);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="map-container">
+                        </iframe>
+                        <div class="absolute bottom-4 left-4 right-4 glass-card rounded-xl p-4 text-center">
+                            <p class="text-sm text-gray-300">
+                                <i class="fas fa-info-circle text-brand-orange mr-2"></i>
+                                Located in Arihant Bag, Adinath Nagar, Odhav
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a0a15] border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-orange to-brand-gold rounded-full flex items-center justify-center">
+                        <i class="fas fa-crown text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-playfair text-xl font-bold text-white">Maharaja Pakodi</span>
+                        <p class="text-xs text-gray-500">Special Nayalon</p>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-6 mb-4 md:mb-0">
+                    <a href="#" class="text-gray-400 hover:text-brand-orange transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-orange transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-orange transition"><i class="fab fa-whatsapp text-xl"></i></a>
+                </div>
+
+                <div class="text-gray-500 text-sm text-center md:text-right">
+                    <p> Fast Food Restaurant</p>
+                    <p class="mt-1">Ahmedabad, Gujarat</p>
+                </div>
+            </div>
+            <div class="divider mt-8 mb-4"></div>
+            <p class="text-center text-gray-600 text-sm">Made with <i class="fas fa-heart text-brand-orange"></i> for Maharaja Pakodi Center</p>
+        </div>
+    </footer>
+
+    <!-- Floating Call Button -->
+    <a href="tel:09106131729" class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-brand-orange to-brand-gold rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-110 transition z-40 animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 500);
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Reveal animations
+        gsap.utils.toArray('.reveal').forEach(element => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+
+        // Hero text reveal
+        gsap.fromTo('.reveal-text', 
+            { opacity: 0, y: 50 },
+            { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: "power3.out", delay: 0.5 }
+        );
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('sticky-nav');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('sticky-nav');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-bg');
+            if (hero) {
+                hero.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+            }
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for counters
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Could add counter animations here if needed
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+    </script>
+</body>
+</html>
